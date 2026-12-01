@@ -25,7 +25,7 @@
   --bayangan-kecil: 0 4px 14px rgba(90, 52, 20, 0.10);
 
   /* GANTI nama file foto latar di sini kalau berbeda */
-  --foto-latar: url('../image/latar.jpg');
+  --foto-latar: url('../image/latar.jpeg');
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }

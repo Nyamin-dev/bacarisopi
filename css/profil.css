@@ -1,0 +1,72 @@
+/* PROFIL.CSS (desain baru) - profil, registrasi penjual, kelola produk */
+
+.form .btn-garis { margin-left: 0; }
+
+#form-akun .btn { align-self: flex-start; }
+#form-akun .btn + .btn { margin-top: 8px; }
+
+.dua-kolom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+#bagian-ajakan {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 231, 179, 0.95), rgba(255, 255, 255, 0.92));
+}
+
+#bagian-ajakan p { margin-bottom: 16px; color: var(--teks-redup); }
+
+/* ---------- Peta pemilih lokasi ---------- */
+#peta-pilih {
+  height: 320px;
+  border-radius: 14px;
+  margin-top: 10px;
+  z-index: 1;
+}
+
+#btn-lokasi-saya { align-self: flex-start; margin-top: 8px; }
+
+/* ---------- Daftar produk milik penjual ---------- */
+#bagian-produk h3 { margin: 28px 0 10px; }
+
+.daftar-produk { list-style: none; }
+
+.daftar-produk li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background: rgba(255, 247, 228, 0.75);
+  border-radius: 14px;
+  font-size: 0.95rem;
+}
+
+.aksi-kecil { display: flex; gap: 6px; }
+
+.btn-kecil {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--utama);
+  background: transparent;
+  color: var(--utama);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-kecil:hover { background: var(--utama); color: #fff; }
+
+.btn-kecil.bahaya { border-color: var(--habis); color: var(--habis); }
+.btn-kecil.bahaya:hover { background: var(--habis); color: #fff; }
+
+@media (max-width: 480px) {
+  .dua-kolom { grid-template-columns: 1fr; }
+}

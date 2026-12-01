@@ -1,0 +1,258 @@
+/* =====================================================
+   GLOBAL.CSS (desain baru) - dipakai semua halaman
+   Isi: warna, font, header, footer, tombol, form, status
+   ===================================================== */
+
+:root {
+  --utama: #7A4A21;
+  --utama-gelap: #5A3414;
+  --aksen: #E39A0B;
+  --aksen-muda: #FFE7B3;
+  --latar: #F6EBD0;
+  --kartu: rgba(255, 255, 255, 0.90);
+  --teks: #2B1B0E;
+  --teks-redup: #7A6A5A;
+  --garis: #EBDFC9;
+
+  --buka: #1F9D63;
+  --menipis: #E67E22;
+  --habis: #D03B2E;
+  --tutup: #8A8A8A;
+
+  --radius: 20px;
+  --radius-kecil: 12px;
+  --bayangan: 0 10px 30px rgba(90, 52, 20, 0.12);
+  --bayangan-kecil: 0 4px 14px rgba(90, 52, 20, 0.10);
+
+  /* GANTI nama file foto latar di sini kalau berbeda */
+  --foto-latar: url('../image/latar.jpg');
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--teks);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+
+  /* foto latar + lapisan krem agar tulisan tetap jelas */
+  background-color: var(--latar);
+  background-image:
+    linear-gradient(180deg, rgba(255, 246, 226, 0.80), rgba(246, 235, 208, 0.92)),
+    var(--foto-latar);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { font-family: 'Poppins', sans-serif; line-height: 1.3; letter-spacing: -0.01em; }
+h1 { font-size: 1.75rem; margin-bottom: 8px; }
+h2 { font-size: 1.3rem; margin-bottom: 14px; }
+h3 { font-size: 1.05rem; }
+
+a { color: var(--utama); }
+
+::selection { background: var(--aksen-muda); }
+
+/* ---------- Header ---------- */
+.header {
+  background: rgba(90, 52, 20, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 6px 20px rgba(43, 27, 14, 0.18);
+}
+
+.logo {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-gambar { height: 32px; width: auto; }
+
+.menu { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.menu a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.93rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu a:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+.menu a.aktif {
+  background: linear-gradient(135deg, #F2AE1F, var(--aksen));
+  color: var(--teks);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(227, 154, 11, 0.45);
+}
+
+/* ---------- Tata letak ---------- */
+.halaman {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 26px 18px 40px;
+}
+
+.bagian {
+  background: var(--kartu);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius);
+  box-shadow: var(--bayangan);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--teks-redup);
+  padding: 20px 16px;
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: var(--radius-kecil);
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s, color 0.15s;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-utama {
+  background: linear-gradient(135deg, #8F5A2B, var(--utama-gelap));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(90, 52, 20, 0.28);
+}
+
+.btn-utama:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(90, 52, 20, 0.34); }
+
+.btn-garis {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--utama);
+  border-color: rgba(122, 74, 33, 0.35);
+}
+
+.btn-garis:hover { background: var(--utama); border-color: var(--utama); color: #fff; transform: translateY(-2px); }
+
+.btn-besar { width: 100%; padding: 15px; font-size: 1.05rem; }
+
+.aksi { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.aksi .btn { flex: 1; min-width: 130px; }
+
+/* ---------- Tab ---------- */
+.tab {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--teks-redup);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tab:hover { color: var(--utama); }
+.tab.aktif { color: var(--utama); border-bottom-color: var(--aksen); }
+
+/* ---------- Form ---------- */
+.form { display: flex; flex-direction: column; gap: 6px; }
+
+.form label { font-weight: 600; font-size: 0.9rem; margin-top: 10px; color: var(--utama-gelap); }
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--garis);
+  border-radius: var(--radius-kecil);
+  font-family: inherit;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--teks);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder, textarea::placeholder { color: #B5A692; }
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--aksen);
+  box-shadow: 0 0 0 4px rgba(227, 154, 11, 0.20);
+}
+
+input:disabled { background: #F2EDE3; color: var(--teks-redup); }
+
+.form .btn { margin-top: 16px; }
+
+.pesan { font-size: 0.9rem; min-height: 1.2em; margin-top: 8px; }
+.pesan.sukses { color: var(--buka); font-weight: 500; }
+.pesan.galat { color: var(--habis); font-weight: 500; }
+
+.bantuan { font-size: 0.9rem; color: var(--teks-redup); }
+
+/* ---------- Status toko ---------- */
+.status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status.buka     { background: #DDF5E9; color: var(--buka); }
+.status.menipis  { background: #FDEBD8; color: var(--menipis); }
+.status.habis    { background: #FBE1DE; color: var(--habis); }
+.status.tutup    { background: #ECECEC; color: var(--tutup); }
+
+/* ---------- Lain-lain ---------- */
+.bintang { color: var(--aksen); font-weight: 600; }
+.bintang small { color: var(--teks-redup); font-weight: 400; }
+
+.update { font-size: 0.85rem; color: var(--teks-redup); }
+.alamat { color: var(--teks-redup); }
+.kosong { text-align: center; color: var(--teks-redup); padding: 28px 0; }

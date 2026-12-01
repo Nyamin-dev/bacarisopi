@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil - sopi finder</title>
+  <link rel="icon" type="image/svg+xml" href="../image/logo-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/profil.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="index.html">sopi finder</a>
+    <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html" class="aktif">Profil</a>
+      <a href="stok.html" id="menu-stok" hidden>Update Stok</a>
+      <a href="login.html" id="menu-masuk">Masuk</a>
+    </nav>
+  </header>
+
+  <main class="halaman">
+
+    <!-- Data akun -->
+    <section class="bagian">
+      <h1>Profil Saya</h1>
+      <form id="form-akun" class="form">
+        <label for="akun-nama">Nama</label>
+        <input type="text" id="akun-nama" required>
+
+        <label for="akun-email">Email</label>
+        <input type="email" id="akun-email" disabled>
+
+        <button type="submit" class="btn btn-utama">Simpan Perubahan</button>
+        <button type="button" class="btn btn-garis" id="btn-keluar">Keluar</button>
+      </form>
+    </section>
+
+    <!-- Ajakan berjualan (tampil jika belum jadi penjual) -->
+    <section class="bagian" id="bagian-ajakan">
+      <h2>Berjualan Sopi?</h2>
+      <p>Daftarkan tokomu agar pembeli bisa menemukan lokasi, stok, dan harga sopi milikmu.</p>
+      <button type="button" class="btn btn-utama" id="btn-mulai-jual">Mulai Berjualan</button>
+    </section>
+
+    <!-- Registrasi penjual -->
+    <section class="bagian" id="bagian-registrasi" hidden>
+      <h2>Registrasi Penjual</h2>
+      <form id="form-penjual" class="form">
+        <label for="toko-nama">Nama toko</label>
+        <input type="text" id="toko-nama" required>
+
+        <label for="toko-alamat">Alamat penjualan</label>
+        <input type="text" id="toko-alamat" required>
+
+        <label for="toko-telepon">Nomor telepon / WhatsApp</label>
+        <input type="tel" id="toko-telepon" placeholder="6281234567890" required>
+
+        <div class="dua-kolom">
+          <div>
+            <label for="toko-buka">Jam buka</label>
+            <input type="time" id="toko-buka" required>
+          </div>
+          <div>
+            <label for="toko-tutup">Jam tutup</label>
+            <input type="time" id="toko-tutup" required>
+          </div>
+        </div>
+
+        <label>Lokasi di peta</label>
+        <p class="bantuan">Geser penanda ke lokasi tokomu, atau gunakan lokasi saat ini.</p>
+        <button type="button" class="btn btn-garis" id="btn-lokasi-saya">Gunakan lokasi saya</button>
+        <div id="peta-pilih"></div>
+        <input type="hidden" id="toko-lat">
+        <input type="hidden" id="toko-lng">
+
+        <button type="submit" class="btn btn-utama">Daftarkan Toko</button>
+        <p class="pesan" id="pesan-penjual"></p>
+      </form>
+    </section>
+
+    <!-- Kelola produk (tampil jika sudah jadi penjual) -->
+    <section class="bagian" id="bagian-produk" hidden>
+      <h2>Kelola Produk</h2>
+
+      <form id="form-produk" class="form">
+        <label for="produk-nama">Nama produk</label>
+        <input type="text" id="produk-nama" placeholder="Contoh: Sopi Botol 600 ml" required>
+
+        <div class="dua-kolom">
+          <div>
+            <label for="produk-harga">Harga (Rp)</label>
+            <input type="number" id="produk-harga" min="0" required>
+          </div>
+          <div>
+            <label for="produk-stok">Stok awal</label>
+            <input type="number" id="produk-stok" min="0" required>
+          </div>
+        </div>
+
+        <label for="produk-deskripsi">Deskripsi</label>
+        <textarea id="produk-deskripsi" rows="3"></textarea>
+
+        <label for="produk-foto">Foto produk</label>
+        <input type="file" id="produk-foto" accept="image/*">
+
+        <button type="submit" class="btn btn-utama">Tambah Produk</button>
+        <p class="pesan" id="pesan-produk"></p>
+      </form>
+
+      <h3>Produk Saya</h3>
+      <ul class="daftar-produk" id="produk-saya">
+        <!-- CONTOH ITEM -->
+        <li>
+          <span>Sopi Botol 600 ml · Rp50.000 · stok 12</span>
+          <span class="aksi-kecil">
+            <button type="button" class="btn-kecil">Ubah</button>
+            <button type="button" class="btn-kecil bahaya">Hapus</button>
+          </span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>sopi finder · Tugas Kuliah · Konsumsi minuman beralkohol hanya untuk usia 18 tahun ke atas.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/toko.js"></script>
+  <script src="../js/peta.js"></script>
+  
+</body>
+</html>

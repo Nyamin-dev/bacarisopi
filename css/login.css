@@ -1,0 +1,74 @@
+/* LOGIN.CSS (desain baru) - halaman masuk dan daftar */
+
+.auth {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(90, 52, 20, 0.22);
+  padding: 34px 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--utama), var(--aksen));
+}
+
+.auth-card .logo {
+  display: flex;
+  justify-content: center;
+  color: var(--utama);
+  font-size: 1.9rem;
+}
+
+.tagline {
+  text-align: center;
+  color: var(--teks-redup);
+  font-size: 0.93rem;
+  margin: 6px 0 22px;
+}
+
+.tabs {
+  display: flex;
+  background: #F4EAD3;
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.tabs .tab { border-bottom: none; border-radius: 999px; }
+
+.tabs .tab.aktif {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(90, 52, 20, 0.15);
+}
+
+.centang {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 400 !important;
+  font-size: 0.9rem !important;
+}
+
+.centang input {
+  width: auto;
+  margin-top: 4px;
+  accent-color: var(--utama);
+}

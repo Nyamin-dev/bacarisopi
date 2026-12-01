@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Toko - sopi finder</title>
+  <link rel="icon" type="image/svg+xml" href="../image/logo-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/toko.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="index.html">sopi finder</a>
+    <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="stok.html" id="menu-stok" hidden>Update Stok</a>
+      <a href="login.html" id="menu-masuk">Masuk</a>
+    </nav>
+  </header>
+
+  <main class="halaman">
+
+    <a href="index.html" class="kembali">← Kembali ke beranda</a>
+
+    <!-- Informasi toko -->
+    <section class="info-toko">
+      <div class="judul">
+        <h1 id="nama-toko">Toko Contoh</h1>
+        <span class="status buka" id="status-toko">● Buka · stok 12</span>
+      </div>
+      <p class="bintang" id="rating-toko">★ 4,5 <small>(8 ulasan)</small></p>
+      <p id="alamat-toko">Jl. Contoh No. 1, Kupang</p>
+      <p id="jam-toko">Jam buka: 08.00 - 20.00</p>
+      <p class="update" id="update-toko">Diupdate hari ini, 08.30</p>
+
+      <div class="aksi">
+        <a class="btn btn-utama" id="btn-hubungi" href="https://wa.me/6281234567890" target="_blank" rel="noopener">Hubungi Penjual</a>
+        <a class="btn btn-garis" id="btn-arah" href="#" target="_blank" rel="noopener">Petunjuk Arah</a>
+      </div>
+
+      <div id="peta-kecil"></div>
+    </section>
+
+    <!-- Daftar produk -->
+    <section class="bagian">
+      <h2>Produk</h2>
+      <div id="daftar-produk">
+
+        <!-- CONTOH PRODUK (nanti diisi otomatis oleh JavaScript) -->
+        <article class="kartu-produk">
+          <div class="foto"></div>
+          <div class="detail">
+            <h3>Sopi Botol 600 ml</h3>
+            <p class="harga">Rp50.000</p>
+            <p class="stok">Stok: 12</p>
+            <p class="bintang">★ 4,0</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Beri rating -->
+    <section class="bagian">
+      <h2>Beri Penilaian</h2>
+      <form id="form-rating" class="form">
+        <label>Rating pelayanan toko</label>
+        <div class="input-bintang" id="input-bintang">
+          <button type="button" data-nilai="1">★</button>
+          <button type="button" data-nilai="2">★</button>
+          <button type="button" data-nilai="3">★</button>
+          <button type="button" data-nilai="4">★</button>
+          <button type="button" data-nilai="5">★</button>
+        </div>
+
+        <label for="komentar">Komentar</label>
+        <textarea id="komentar" rows="3" placeholder="Ceritakan pelayanan dan produknya..."></textarea>
+
+        <button type="submit" class="btn btn-utama">Kirim</button>
+        <p class="pesan" id="pesan-rating"></p>
+      </form>
+    </section>
+
+    <!-- Daftar ulasan -->
+    <section class="bagian">
+      <h2>Ulasan Pembeli</h2>
+      <div id="daftar-ulasan">
+
+        <!-- CONTOH ULASAN -->
+        <article class="ulasan">
+          <p class="nama">Pembeli Contoh <span class="bintang">★★★★☆</span></p>
+          <p>Pelayanan ramah dan stok sesuai yang ditampilkan.</p>
+          <p class="tanggal">18 November 2026</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>sopi finder · Tugas Kuliah · Konsumsi minuman beralkohol hanya untuk usia 18 tahun ke atas.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/peta.js"></script>
+  <script src="../js/toko.js"></script>
+  <script src="../js/rating.js"></script>
+  
+</body>
+</html>

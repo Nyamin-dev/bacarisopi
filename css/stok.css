@@ -1,0 +1,48 @@
+/* STOK.CSS (desain baru) - update stok harian (khusus penjual) */
+
+.halaman { max-width: 660px; }
+
+.tanggal {
+  color: var(--teks-redup);
+  margin-bottom: 16px;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, var(--aksen-muda), #FFF6E0);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.bagian .bantuan { margin-bottom: 18px; }
+
+/* ---------- Baris stok ---------- */
+.baris-stok {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: rgba(255, 247, 228, 0.75);
+  border-radius: 16px;
+}
+
+.nama-produk { display: flex; flex-direction: column; }
+.nama-produk small { color: var(--teks-redup); }
+
+.baris-stok input[type="number"] {
+  width: 110px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 10px;
+}
+
+#form-stok .btn-besar { margin-top: 22px; }
+
+#form-stok .pesan { text-align: center; }
